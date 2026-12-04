@@ -1,17 +1,17 @@
 @echo off
-echo 啟動 Flask 伺服器...
+chcp 65001 >nul
 
-REM 啟動虛擬環境
+REM Activate virtual environment
 call venv\Scripts\activate
 
-REM 設定 Flask 環境
+REM Configure Flask settings
 set FLASK_APP=app.py
 set FLASK_ENV=development
 
-REM 自動開啟預設瀏覽器，導向 http://127.0.0.1:5000
+REM Open browser
 start "" http://127.0.0.1:5000
 
-REM 啟動 Flask
+REM Start Flask server
 python -m flask run
 
 pause
