@@ -741,27 +741,32 @@
         if (aa09Input) aa09Input.value = (perf < 0 ? (av + perf) : av).toFixed(2);
     }
 
-    function overtimeHours(fieldId) {
+    function readHours(fieldId) {
         return parseFloat(document.getElementById(fieldId)?.value) || 0;
     }
 
     function calcWeekdayOvertime() {
-        const first = HOURLY_WAGE * overtimeHours('Overtime_pay_weekdays910hr') * 0.34;
-        const second = HOURLY_WAGE * overtimeHours('Overtime_pay_weekdays1112hr') * 0.67;
+        const first = HOURLY_WAGE * readHours('Overtime_pay_weekdays910hr') * 0.34;
+        const second = HOURLY_WAGE * readHours('Overtime_pay_weekdays1112hr') * 0.67;
         const target = document.getElementById('total_overtime_pay_weekdays');
         if (target) target.value = Math.round(first + second);
     }
 
     function calcRestdayOvertime() {
-        const first = HOURLY_WAGE * overtimeHours('Overtime_pay_rest_days12hr') * 0.34;
-        const second = HOURLY_WAGE * overtimeHours('Overtime_pay_rest_days38hr') * 0.67;
+        const first = HOURLY_WAGE * readHours('Overtime_pay_rest_days12hr') * 0.34;
+        const second = HOURLY_WAGE * readHours('Overtime_pay_rest_days38hr') * 0.67;
         const target = document.getElementById('total_overtime_pay_restdays');
         if (target) target.value = Math.round(first + second);
     }
 
     function calcNationalHolidayOvertime() {
         const target = document.getElementById('total_pay_national_holidays');
-        if (target) target.value = Math.round(HOURLY_WAGE * overtimeHours('National_holidays_hr'));
+        if (target) target.value = Math.round(HOURLY_WAGE * readHours('National_holidays_hr'));
+    }
+
+    function calcTransitionAllowance() {
+        const target = document.getElementById('transition_allowance');
+        if (target) target.value = Math.round(HOURLY_WAGE * readHours('transition_hr'));
     }
 
     function recalcLeave() {
@@ -889,6 +894,7 @@
         calcWeekdayOvertime();
         calcRestdayOvertime();
         calcNationalHolidayOvertime();
+        calcTransitionAllowance();
         calcPerformanceBonus();
         recalcLeave();
         syncRetirementRadio();
@@ -918,6 +924,9 @@
                 }
                 if (input.id === 'National_holidays_hr') {
                     calcNationalHolidayOvertime();
+                }
+                if (input.id === 'transition_hr') {
+                    calcTransitionAllowance();
                 }
                 calcPerformanceBonus();
                 recalcLeave();
